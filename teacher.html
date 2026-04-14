@@ -8,22 +8,31 @@
 
 <h1>👩‍🏫 Teacher Mode</h1>
 
-<input type="text" id="questionInput" placeholder="Enter question"><br><br>
+<!-- Password unlock -->
+<input type="password" id="teacher-password" placeholder="Enter password">
+<button onclick="unlockTeacher()">Unlock</button>
 
-<input type="text" id="opt1" placeholder="Option 1"><br>
-<input type="text" id="opt2" placeholder="Option 2"><br>
-<input type="text" id="opt3" placeholder="Option 3"><br><br>
+<!-- Teacher panel (hidden until password is correct) -->
+<div id="teacher-panel" style="display:none; margin-top:20px;">
+  <h2>Manage Questions</h2>
 
-<input type="number" id="answer" placeholder="Correct option index (1-3)"><br><br>
+  <input type="text" id="questionInput" placeholder="Enter question"><br><br>
+  <input type="text" id="opt1" placeholder="Option 1"><br>
+  <input type="text" id="opt2" placeholder="Option 2"><br>
+  <input type="text" id="opt3" placeholder="Option 3"><br><br>
+  <input type="number" id="answer" placeholder="Correct option index (1-3)"><br><br>
 
-<button onclick="addQuestion()">Add Question</button>
+  <button onclick="addQuestion()">Add Question</button>
 
-<h3>Saved Questions:</h3>
-<ul id="questionList"></ul>
+  <h3>Saved Questions:</h3>
+  <ul id="questionList"></ul>
+
+  <h2>📊 Class Scoreboard</h2>
+  <p id="scores"></p>
+</div>
 
 <a href="index.html">⬅ Back to Quiz</a>
 
 <script src="teacher.js"></script>
-
 </body>
 </html>

@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Offline Quiz App</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>📘 Offline Quiz</h1>
+  <h1>📘 Offline Quiz</h1>
 
-<div id="quiz-container">
-  <p id="question"></p>
+  <!-- Quiz container -->
+  <div id="quiz-container">
+    <p id="question"></p>
+    <div id="options"></div>
+    <p id="feedback"></p>
+  </div>
 
-  <div id="options"></div>
+  <!-- Next button -->
+  <button onclick="nextQuestion()">Next</button>
 
-  <p id="feedback"></p>
-</div>
+  <!-- Scoreboard -->
+  <h3 id="score"></h3>
 
-<button onclick="nextQuestion()">Next</button>
+  <!-- Teacher mode link -->
+  <a href="teacher.html">👩‍🏫 Teacher Mode</a>
 
-<h3 id="score"></h3>
+  <!-- Quiz logic -->
+  <script src="script.js"></script>
 
-<a href="teacher.html">👩‍🏫 Teacher Mode</a>
-
-<script src="script.js"></script>
+  <!-- Service Worker registration for offline support -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(err => console.error("SW registration failed:", err));
+    }
+  </script>
 
 </body>
 </html>
